@@ -104,6 +104,7 @@ function renderTitle() {
 
   // Show best time if any
   const best = loadBestTime();
+  _els.bestTime.textContent = best ? `Best: ${best.score}pts` : "Best: —";
   if (best) {
     const bestEl = document.createElement("p");
     bestEl.className = "title-best";
