@@ -100,3 +100,31 @@ test("consumeHint: progressive consumption", (t) => {
   state = consumeHint(state);
   assert.equal(state.hintsUsed, 3); // stuck at 3
 });
+
+test("nextHintFor: in Library, foyer hint not shown yet → library hint wins (current-room priority)", (t) => {
+  // Player is in the Library with no hints used yet.
+  // Even though foyer still has unsolved puzzles, the library hint should be
+  // returned first because the player is currently in the library.
+  const state = {
+    ...initialState,
+    currentRoom: "library",
+    // foyer_coat_rack_key solved so the library is accessible, but door code unsolved
+    solvedPuzzles: ["foyer_coat_rack_key"],
+    hintsUsed: 0,
+    displayedHints: [],
+  };
+  const hint = nextHintFor(state);
+  assert.equal(hint.id, "hint_library_scroll");
+});
+
+test("nextHintFor: in Library, library hint shown → falls back to foyer hint", (t) => {
+  const state = {
+    ...initialState,
+    currentRoom: "library",
+    solvedPuzzles: ["foyer_coat_rack_key"],
+    hintsUsed: 1,
+    displayedHints: ["hint_library_scroll"],
+  };
+  const hint = nextHintFor(state);
+  assert.equal(hint.id, "hint_foyer_clues");
+});
