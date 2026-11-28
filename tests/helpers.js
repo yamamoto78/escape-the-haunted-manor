@@ -113,7 +113,12 @@ export function solutionWalkthrough() {
     { type: "NAVIGATE_ROOM", roomId: "library" },
     { type: "CLICK_HOTSPOT", hotspotId: "library_glass_case" }, // examine only
     { type: "USE_ITEM", itemId: "brass_key", hotspotId: "library_glass_case" }, // unlocks, gets riddle_scroll, solves library_glass_case
-    { type: "CLICK_HOTSPOT", hotspotId: "library_bookcase" }, // examine
+    { type: "CLICK_HOTSPOT", hotspotId: "library_bookcase" }, // opens puzzle panel
+    { type: "SELECT_BOOK", letter: "B" },
+    { type: "SELECT_BOOK", letter: "E" },
+    { type: "SELECT_BOOK", letter: "A" },
+    { type: "SELECT_BOOK", letter: "C" },
+    { type: "SELECT_BOOK", letter: "D" },
     { type: "SUBMIT_PUZZLE", puzzleId: "library_bookcase_order", answer: "B,E,A,C,D" }, // solves library_bookcase_order
     { type: "NAVIGATE_ROOM", roomId: "study" },
     { type: "SUBMIT_PUZZLE", puzzleId: "study_candle_sequence", answer: "1,3,5,2,4" }, // solves study_candle_sequence
