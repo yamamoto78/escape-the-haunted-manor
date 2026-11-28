@@ -46,6 +46,8 @@ const ARIA_THROTTLE_MS = 5_000;
  */
 export function render(state) {
   if (state.phase === "TITLE") {
+    closeModal();
+    _lastPhase = "TITLE";
     renderTitle();
     return;
   }
@@ -315,17 +317,8 @@ function buildHotspotButton(hotspot, state) {
   lbl.setAttribute("aria-hidden", "true");
   btn.appendChild(lbl);
 
-  // Candelabra buttons: each candle gets its own click (ADVANCE_CANDLE)
-  if (hotspot.id === "study_candelabra" && state.activePuzzleId === "study_candle_sequence") {
-    btn.addEventListener("click", () => {
-      // The scene candle divs handle individual candle clicks
-      // This button opens the puzzle if not already active
-    });
-  }
-
-  btn.addEventListener("click", () => {
-    _dispatch({ type: "CLICK_HOTSPOT", hotspotId: hotspot.id });
-  });
+  // No per-button click listeners here — scene clicks are dispatched once by
+  // the delegated listener in js/ui/input.js (single-dispatch invariant).
 
   return btn;
 }
@@ -523,9 +516,9 @@ function renderInventory(state) {
       name.textContent = item.name;
       btn.appendChild(name);
 
-      btn.addEventListener("click", () => {
-        _dispatch({ type: "INSPECT_ITEM", itemId });
-      });
+      // No per-button click listener here — inventory clicks are dispatched
+      // once by the delegated listener in js/ui/input.js (select first,
+      // inspect on second click of the already-selected item).
 
       frag.appendChild(btn);
     });
