@@ -197,7 +197,7 @@
   width: 80px;
   height: 60px;
   left: 15%;
-  bottom: 15%;
+  bottom: 20%;
   background: #3a2a18;
   border-top: 3px solid #2a1a08;
 }
@@ -241,9 +241,9 @@
 .front-door {
   position: absolute;
   width: 100px;
-  height: 160px;
+  height: 150px;
   right: 15%;
-  bottom: 0;
+  bottom: 20%;
   background: #1a1010;
   border: 3px solid #0a0a08;
   display: flex;
@@ -251,7 +251,6 @@
   justify-content: center;
   flex-direction: column;
   gap: 10px;
-  animation: door-open 1.2s ease-in forwards;
 }
 
 .door-panel {
@@ -308,16 +307,16 @@
 
 .hotspot-coat-rack {
   left: 12%;
-  bottom: 10%;
+  bottom: 18%;
   width: 100px;
   height: 80px;
 }
 
 .hotspot-front-door {
   right: 12%;
-  bottom: 0;
+  bottom: 18%;
   width: 110px;
-  height: 170px;
+  height: 160px;
 }
 
 .hotspot-exit {
@@ -360,33 +359,35 @@
 
 .shelf-back {
   left: 0;
-  top: 20%;
+  top: 5%;
   width: 100%;
-  height: 60%;
-  opacity: 0.6;
+  height: 65%;
+  opacity: 0.75;
+  box-shadow: inset 0 0 60px rgba(0,0,0,0.8);
 }
 
 .shelf-left {
   left: 0;
   top: 0;
-  width: 25%;
+  width: 18%;
   height: 100%;
-  opacity: 0.4;
+  opacity: 0.55;
 }
 
 /* Glass case */
 .glass-case {
   position: absolute;
-  width: 60px;
-  height: 100px;
-  right: 12%;
-  top: 20%;
+  width: 90px;
+  height: 130px;
+  right: 10%;
+  top: 15%;
   background: rgba(220,220,240,0.1);
-  border: 2px solid #5a4a30;
+  border: 3px solid #5a4a30;
   border-radius: 2px;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 0 20px rgba(200,180,120,0.15);
 }
 
 .case-glass {
@@ -424,10 +425,10 @@
 /* Writing desk */
 .writing-desk {
   position: absolute;
-  width: 80px;
-  height: 50px;
-  left: 15%;
-  bottom: 15%;
+  width: 110px;
+  height: 60px;
+  left: 12%;
+  bottom: 18%;
 }
 
 .desk-top {
@@ -465,13 +466,13 @@
 .bookcase-row {
   position: absolute;
   width: 100%;
-  height: 50px;
+  height: 70px;
   left: 0;
-  bottom: 25%;
+  bottom: 22%;
   display: flex;
   align-items: flex-end;
   gap: 1px;
-  padding: 0 20%;
+  padding: 0 15%;
   box-sizing: border-box;
   transition: transform 0.6s ease-out;
 }
@@ -500,9 +501,9 @@
 .passage-gap {
   position: absolute;
   left: 0;
-  bottom: 25%;
+  bottom: 22%;
   width: 80%;
-  height: 50px;
+  height: 70px;
   background: linear-gradient(90deg, transparent, rgba(0,0,0,0.3), transparent);
   opacity: 0;
   pointer-events: none;
@@ -515,31 +516,31 @@
 
 /* Hotspot positioning — Library */
 .hotspot-bookcase {
-  left: 20%;
-  bottom: 20%;
-  width: 60%;
-  height: 60px;
+  left: 15%;
+  bottom: 18%;
+  width: 70%;
+  height: 90px;
 }
 
 .hotspot-glass-case {
-  right: 10%;
-  top: 15%;
-  width: 70px;
-  height: 110px;
+  right: 8%;
+  top: 12%;
+  width: 110px;
+  height: 150px;
 }
 
 .hotspot-writing-desk {
-  left: 10%;
-  bottom: 10%;
-  width: 100px;
-  height: 60px;
+  left: 8%;
+  bottom: 12%;
+  width: 150px;
+  height: 90px;
 }
 
 .hotspot-exit-study {
   left: 0;
-  bottom: 25%;
-  width: 80%;
-  height: 60px;
+  bottom: 18%;
+  width: 15%;
+  height: 90px;
   opacity: 0;
 }
 
