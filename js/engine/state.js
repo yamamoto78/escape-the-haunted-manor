@@ -50,6 +50,8 @@ export const pickUpItem = (itemId) => ({ type: "PICK_UP_ITEM", itemId });
 export const useItem = (itemId, hotspotId) => ({ type: "USE_ITEM", itemId, hotspotId });
 export const submitPuzzle = (puzzleId, answer) => ({ type: "SUBMIT_PUZZLE", puzzleId, answer });
 export const advanceCandleSequence = (candleNum) => ({ type: "ADVANCE_CANDLE", candleNum });
+export const selectBook = (letter) => ({ type: "SELECT_BOOK", letter });
+export const resetBook = () => ({ type: "RESET_BOOK" });
 export const requestHint = () => ({ type: "REQUEST_HINT" });
 export const timerExpired = () => ({ type: "TIMER_EXPIRED" });
 export const winGame = (finishedAt) => ({ type: "WIN_GAME", finishedAt });
@@ -418,6 +420,50 @@ export function reduce(state, action) {
       return {
         ...state,
         puzzleBuffer: newBuffer,
+      };
+    }
+
+    // -----------------------------------------------------------------------
+    // Book sequence: each click appends a letter to puzzleBuffer.
+    // Uses checkSequencePrefix — wrong prefix resets; complete sequence
+    // solves the puzzle (but still requires explicit SUBMIT_PUZZLE to confirm).
+    case "SELECT_BOOK": {
+      if (state.phase !== "PLAYING") return state;
+      const { letter } = action;
+
+      // Only active when bookcase puzzle is open
+      if (state.activePuzzleId !== "library_bookcase_order") return state;
+      if (isSolved(state, "library_bookcase_order")) return state;
+
+      const puzzle = PUZZLE_MAP["library_bookcase_order"];
+      const newBuffer = [...(state.puzzleBuffer ?? []), letter];
+      const result = checkSequencePrefix(puzzle, newBuffer);
+
+      if (result === "wrong") {
+        return {
+          ...withMessage(state, "The bookcase shudders but does not move.", "fail"),
+          puzzleBuffer: [],
+          moveCount: state.moveCount + 1,
+        };
+      }
+
+      // correct_so_far or complete — update buffer without adding a move
+      return {
+        ...state,
+        puzzleBuffer: newBuffer,
+        lastMessage: null,
+      };
+    }
+
+    // -----------------------------------------------------------------------
+    // Reset the book selection buffer without closing the panel.
+    case "RESET_BOOK": {
+      if (state.phase !== "PLAYING") return state;
+      if (state.activePuzzleId !== "library_bookcase_order") return state;
+      return {
+        ...state,
+        puzzleBuffer: [],
+        lastMessage: null,
       };
     }
 
