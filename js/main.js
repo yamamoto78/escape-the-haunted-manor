@@ -143,9 +143,19 @@ function renderTimerOnly(state, now) {
   const timerEl = document.querySelector(".timer");
   if (!timerEl) return;
   const ms = timeRemainingMs(state, now);
-  timerEl.textContent = formatTime(ms);
+  const timeStr = formatTime(ms);
+  timerEl.textContent = timeStr;
   timerEl.classList.toggle("timer--warning", ms <= 120_000 && ms > 30_000);
   timerEl.classList.toggle("timer--critical", ms <= 30_000);
+
+  // Keep aria-label within ~5 s of visible time (throttled to every 5 s,
+  // except the final 10 s where every second is announced assertively).
+  const lastAria = Number(timerEl.dataset.ariaTs ?? 0);
+  const ARIA_TICK_MS = 5_000;
+  if (now - lastAria > ARIA_TICK_MS || ms <= 10_000) {
+    timerEl.setAttribute("aria-label", `Time remaining: ${timeStr}`);
+    timerEl.dataset.ariaTs = String(now);
+  }
 }
 
 // ---------------------------------------------------------------------------
