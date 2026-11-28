@@ -1,0 +1,871 @@
+/* css/rooms.css — room scene CSS art and hotspot positioning */
+
+/* ---------------------------------------------------------------------------
+   Foyer scene
+   --------------------------------------------------------------------------- */
+.scene-foyer {
+  background: radial-gradient(circle at 50% 20%, #0a0a0f, #1a1020);
+  position: relative;
+}
+
+.scene-foyer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(180,160,220,0.08), transparent);
+  animation: fog-drift 12s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+/* Architectural elements */
+.stone-wall {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(255,255,255,0.02) 2px,
+      rgba(255,255,255,0.02) 4px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(0,0,0,0.05) 3px,
+      rgba(0,0,0,0.05) 6px
+    );
+  pointer-events: none;
+}
+
+.arch-left, .arch-right {
+  position: absolute;
+  width: 15%;
+  height: 100%;
+  top: 0;
+  background: #2a2030;
+  box-shadow: inset 2px 0 10px rgba(0,0,0,0.5);
+}
+
+.arch-left { left: 0; }
+.arch-right { right: 0; }
+
+.floor-boards {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 20%;
+  background: repeating-linear-gradient(
+    90deg,
+    #0d0905,
+    #0d0905 15%,
+    #1a1510 15%,
+    #1a1510 30%
+  );
+  box-shadow: inset 0 2px 15px rgba(0,0,0,0.6);
+  pointer-events: none;
+}
+
+/* Gas lamp */
+.lamp {
+  position: absolute;
+  width: 30px;
+  height: 50px;
+  left: 5%;
+  top: 15%;
+  background: #3a2a30;
+  border-radius: 2px;
+  box-shadow: 0 0 25px var(--clr-candle);
+}
+
+.lamp::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 25px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse at center, #ffa800, #c8820a 60%);
+  border-radius: 50%;
+  animation: candle-flicker 0.12s ease-in-out infinite alternate;
+  opacity: 0.9;
+}
+
+/* Portrait */
+.portrait-frame {
+  position: absolute;
+  width: 100px;
+  height: 120px;
+  left: 50%;
+  top: 10%;
+  transform: translateX(-50%);
+  background: #c8a060;
+  border: 3px solid #8a6a40;
+  border-radius: 2px;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.3);
+}
+
+.portrait-face {
+  width: 90%;
+  height: 70%;
+  margin: 5px auto 0;
+  background: #6a5a4a;
+  border-radius: 50% 50% 45% 45%;
+}
+
+.portrait-nameplate {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: #3a2a1a;
+  padding: 3px;
+  font-weight: bold;
+}
+
+/* Grandfather clock */
+.clock-body {
+  position: absolute;
+  width: 70px;
+  height: 140px;
+  right: 10%;
+  top: 15%;
+  background: #3a2a18;
+  border: 2px solid #2a1a08;
+  border-radius: 3px 3px 10px 10px;
+}
+
+.clock-face {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  left: 50%;
+  top: 10px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, #e8d9b0, #d4c89a);
+  border: 2px solid #3a2a08;
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(0,0,0,0.5);
+}
+
+.clock-hand {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: #2a1a08;
+  transform-origin: 0 0;
+  border-radius: 1px;
+}
+
+.clock-hand-hour {
+  width: 2px;
+  height: 10px;
+  transform: translate(-1px, -50%) rotateZ(300deg);
+  opacity: 0.6;
+}
+
+.clock-hand-minute {
+  width: 1px;
+  height: 15px;
+  transform: translate(-0.5px, -50%) rotateZ(210deg);
+}
+
+.clock-hand-broken {
+  width: 2px;
+  height: 12px;
+  transform: translate(-1px, -50%) rotateZ(120deg);
+  opacity: 0.4;
+  clip-path: polygon(0 0, 100% 0, 50% 70%, 0 70%);
+}
+
+.clock-ornament {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #3a2a08;
+  font-weight: bold;
+}
+
+/* Coat rack */
+.coat-rack {
+  position: absolute;
+  width: 80px;
+  height: 60px;
+  left: 15%;
+  bottom: 15%;
+  background: #3a2a18;
+  border-top: 3px solid #2a1a08;
+}
+
+.hook {
+  position: absolute;
+  width: 12px;
+  height: 2px;
+  background: #2a1a08;
+  top: 8px;
+}
+
+.hook::before {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 8px;
+  left: 5px;
+  top: 2px;
+  background: #2a1a08;
+}
+
+.hook-1 { left: 8px; }
+.hook-2 { left: 30px; }
+.hook-3 { left: 52px; }
+
+.cloak {
+  position: absolute;
+  width: 24px;
+  height: 40px;
+  background: #2a1510;
+  top: 10px;
+}
+
+.cloak-1 { left: 15px; transform: skewY(-3deg); }
+.cloak-2 { left: 42px; transform: skewY(3deg); }
+
+.rack-empty .cloak { display: none; }
+
+/* Front door */
+.front-door {
+  position: absolute;
+  width: 100px;
+  height: 160px;
+  right: 15%;
+  bottom: 0;
+  background: #1a1010;
+  border: 3px solid #0a0a08;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  animation: door-open 1.2s ease-in forwards;
+}
+
+.door-panel {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 15px,
+      rgba(255,255,255,0.03) 15px,
+      rgba(255,255,255,0.03) 20px
+    );
+  pointer-events: none;
+}
+
+.door-lock {
+  display: flex;
+  gap: 4px;
+  position: relative;
+  z-index: 1;
+}
+
+.door-digit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background: #3a3a2a;
+  border: 1px solid #5a5a4a;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: #8a8a7a;
+  font-weight: bold;
+}
+
+/* Hotspot positioning — Foyer */
+.hotspot-portrait {
+  left: 48%;
+  top: 8%;
+  width: 110px;
+  height: 140px;
+  transform: translateX(-50%);
+}
+
+.hotspot-clock {
+  right: 8%;
+  top: 8%;
+  width: 100px;
+  height: 160px;
+}
+
+.hotspot-coat-rack {
+  left: 12%;
+  bottom: 10%;
+  width: 100px;
+  height: 80px;
+}
+
+.hotspot-front-door {
+  right: 12%;
+  bottom: 0;
+  width: 110px;
+  height: 170px;
+}
+
+.hotspot-exit {
+  left: 2%;
+  bottom: 5%;
+  width: 60px;
+  height: 40px;
+  opacity: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Library scene
+   --------------------------------------------------------------------------- */
+.scene-library {
+  background: linear-gradient(135deg, #0d0b08 0%, #1a1510 50%, #0d0b08 100%);
+}
+
+.lib-wall {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(139,109,69,0.1) 2px,
+      rgba(139,109,69,0.1) 4px
+    );
+}
+
+.bookshelf {
+  position: absolute;
+  background: repeating-linear-gradient(
+    0deg,
+    #3a2a18 0,
+    #3a2a18 8px,
+    #2a1a08 8px,
+    #2a1a08 10px
+  );
+  pointer-events: none;
+}
+
+.shelf-back {
+  left: 0;
+  top: 20%;
+  width: 100%;
+  height: 60%;
+  opacity: 0.6;
+}
+
+.shelf-left {
+  left: 0;
+  top: 0;
+  width: 25%;
+  height: 100%;
+  opacity: 0.4;
+}
+
+/* Glass case */
+.glass-case {
+  position: absolute;
+  width: 60px;
+  height: 100px;
+  right: 12%;
+  top: 20%;
+  background: rgba(220,220,240,0.1);
+  border: 2px solid #5a4a30;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.case-glass {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.05) 50%, transparent 100%);
+  pointer-events: none;
+}
+
+.case-scroll {
+  width: 30px;
+  height: 50px;
+  background: #c8a060;
+  border-radius: 2px;
+  position: relative;
+  z-index: 1;
+  box-shadow: inset 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+.case-scroll::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: 2px;
+  width: 3px;
+  height: 100%;
+  background: #a08040;
+  border-radius: 50% 0 0 50%;
+}
+
+.case-scroll.hidden {
+  display: none;
+}
+
+/* Writing desk */
+.writing-desk {
+  position: absolute;
+  width: 80px;
+  height: 50px;
+  left: 15%;
+  bottom: 15%;
+}
+
+.desk-top {
+  position: absolute;
+  width: 100%;
+  height: 60%;
+  bottom: 0;
+  background: #3a2a10;
+  clip-path: polygon(0% 50%, 5% 0%, 95% 0%, 100% 50%, 100% 100%, 0% 100%);
+  box-shadow: inset 0 -2px 8px rgba(0,0,0,0.5);
+}
+
+.desk-candle {
+  position: absolute;
+  left: 70%;
+  bottom: 48%;
+  width: 8px;
+  height: 15px;
+  background: #2a1a0a;
+}
+
+.desk-candle::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 8px;
+  left: 1.5px;
+  top: -2px;
+  background: radial-gradient(ellipse at center, #ffa800, #c8820a);
+  border-radius: 50%;
+  opacity: 0.7;
+}
+
+/* Bookcase with books */
+.bookcase-row {
+  position: absolute;
+  width: 100%;
+  height: 50px;
+  left: 0;
+  bottom: 25%;
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  padding: 0 20%;
+  box-sizing: border-box;
+  transition: transform 0.6s ease-out;
+}
+
+.bookcase-row.bookcase-shifted {
+  transform: translateX(80%);
+}
+
+.book-spine {
+  flex: 1;
+  height: 100%;
+  background: linear-gradient(90deg, #2a1a08, #3a2a18, #2a1a08);
+  border: 1px solid #1a0a00;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: #8a7a6a;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-align: center;
+  overflow: hidden;
+}
+
+.passage-gap {
+  position: absolute;
+  left: 0;
+  bottom: 25%;
+  width: 80%;
+  height: 50px;
+  background: linear-gradient(90deg, transparent, rgba(0,0,0,0.3), transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease-out;
+}
+
+.passage-gap.visible {
+  opacity: 1;
+}
+
+/* Hotspot positioning — Library */
+.hotspot-bookcase {
+  left: 20%;
+  bottom: 20%;
+  width: 60%;
+  height: 60px;
+}
+
+.hotspot-glass-case {
+  right: 10%;
+  top: 15%;
+  width: 70px;
+  height: 110px;
+}
+
+.hotspot-writing-desk {
+  left: 10%;
+  bottom: 10%;
+  width: 100px;
+  height: 60px;
+}
+
+.hotspot-exit-study {
+  left: 0;
+  bottom: 25%;
+  width: 80%;
+  height: 60px;
+  opacity: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Study scene
+   --------------------------------------------------------------------------- */
+.scene-study {
+  background: radial-gradient(circle at 50% 100%, #1a0a08, #080808);
+}
+
+.study-wall {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 4px,
+      rgba(0,0,0,0.3) 4px,
+      rgba(0,0,0,0.3) 6px
+    );
+}
+
+/* Fireplace */
+.fireplace-arch {
+  position: absolute;
+  width: 70%;
+  height: 60%;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  border: 4px solid #2a1a10;
+  border-bottom: none;
+  border-radius: 50% 50% 0 0;
+  background: radial-gradient(ellipse at center bottom, transparent 0%, rgba(0,0,0,0.5) 100%);
+  pointer-events: none;
+}
+
+.fireplace-interior {
+  position: absolute;
+  inset: 2px;
+  border-radius: 50% 50% 0 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.6));
+}
+
+.mantelpiece {
+  position: absolute;
+  width: 80%;
+  height: 8px;
+  left: 50%;
+  top: 38%;
+  transform: translateX(-50%);
+  background: #2a1a10;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+  pointer-events: none;
+}
+
+/* Mirror */
+.mirror-frame {
+  position: absolute;
+  width: 70px;
+  height: 100px;
+  left: 50%;
+  top: 15%;
+  transform: translateX(-50%) perspective(400px) rotateY(-3deg);
+  border: 4px solid #3a3a40;
+  border-radius: 3px;
+  background: #1a1a20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.mirror-glass {
+  position: absolute;
+  inset: 2px;
+  background: rgba(100,100,120,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mirror-text {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: rgba(50,50,60,0.6);
+  font-weight: bold;
+  transform: scaleX(-1);
+  writing-mode: vertical-rl;
+  letter-spacing: 1px;
+}
+
+.mirror-etching {
+  position: absolute;
+  bottom: 8px;
+  right: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: #6a6a7a;
+  font-weight: bold;
+  animation: none;
+}
+
+/* Candelabra */
+.candelabra-row {
+  position: absolute;
+  width: 90%;
+  height: 50px;
+  left: 50%;
+  bottom: 25%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.candelabra {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.candle-stem {
+  width: 4px;
+  height: 30px;
+  background: linear-gradient(to right, #2a2a28, #3a3a38, #2a2a28);
+  border-radius: 2px;
+}
+
+.candle-flame {
+  width: 6px;
+  height: 10px;
+  background: transparent;
+  position: relative;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+
+.candelabra.lit .candle-flame {
+  opacity: 1;
+  background: radial-gradient(ellipse at center, #ffb800, #c8820a 70%);
+  animation: candle-flicker 0.12s ease-in-out infinite alternate;
+}
+
+/* Safe */
+.safe-body {
+  position: absolute;
+  width: 70px;
+  height: 80px;
+  right: 15%;
+  bottom: 15%;
+  background: #1a1a1a;
+  border: 3px solid #0a0a0a;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.6);
+}
+
+.safe-dial {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: 2px solid #3a3a2a;
+  background: radial-gradient(circle, #4a4a3a, #2a2a1a);
+  box-shadow: 0 0 8px rgba(200,130,10,0.2), inset 0 2px 4px rgba(0,0,0,0.5);
+  position: relative;
+}
+
+.safe-dial::before {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 15px;
+  background: #c8a060;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) translateY(-10px);
+}
+
+.safe-handle {
+  position: absolute;
+  width: 30px;
+  height: 15px;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 2px solid #3a3a2a;
+  border-radius: 20px;
+  background: transparent;
+}
+
+/* Hotspot positioning — Study */
+.hotspot-candelabra {
+  left: 50%;
+  bottom: 20%;
+  transform: translateX(-50%);
+  width: 90%;
+  height: 60px;
+}
+
+.hotspot-mirror {
+  left: 50%;
+  top: 10%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 110px;
+}
+
+.hotspot-safe {
+  right: 12%;
+  bottom: 10%;
+  width: 80px;
+  height: 95px;
+}
+
+/* ---------------------------------------------------------------------------
+   Title screen scene
+   --------------------------------------------------------------------------- */
+.scene-title {
+  background: radial-gradient(circle at 50% 30%, #2a1a2a, #0a0a0f);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title-art {
+  position: relative;
+  width: 200px;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title-manor {
+  width: 100px;
+  height: 120px;
+  background: #2a1a10;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 100%, 0% 100%, 0% 25%);
+  box-shadow: 0 0 40px rgba(0,0,0,0.6);
+  position: relative;
+}
+
+.title-manor::before,
+.title-manor::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 25px;
+  background: #1a0a00;
+  border: 2px solid #3a2a1a;
+}
+
+.title-manor::before { left: 15px; top: 30px; }
+.title-manor::after { right: 15px; top: 30px; }
+
+.title-moon {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle at 30% 30%, #f0f0e0, #c8b880);
+  border-radius: 50%;
+  top: -40px;
+  right: 20px;
+  box-shadow: 0 0 40px rgba(200,180,80,0.3);
+}
+
+.bat {
+  position: absolute;
+  font-size: 1.2rem;
+  animation: ghost-float 3s ease-in-out infinite alternate;
+}
+
+.bat-1 { left: 10px; top: 20px; animation-delay: 0s; }
+.bat-2 { left: 50%; top: 10px; animation-delay: 0.5s; }
+.bat-3 { right: 20px; top: 30px; animation-delay: 1s; }
+
+/* ---------------------------------------------------------------------------
+   Animations
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes fog-drift {
+    from {
+      transform: translateX(-8%) scaleX(1.0);
+      opacity: 0.08;
+    }
+    to {
+      transform: translateX(8%) scaleX(1.08);
+      opacity: 0.14;
+    }
+  }
+
+  @keyframes candle-flicker {
+    from {
+      opacity: 0.85;
+      transform: scaleX(0.9) scaleY(1.05);
+    }
+    to {
+      opacity: 1.0;
+      transform: scaleX(1.1) scaleY(0.95);
+    }
+  }
+
+  @keyframes timer-pulse {
+    from { opacity: 1.0; }
+    to { opacity: 0.4; }
+  }
+
+  @keyframes ghost-float {
+    from { transform: translateY(0); }
+    to { transform: translateY(-12px); }
+  }
+
+  @keyframes door-open {
+    from { transform: perspective(600px) rotateY(0deg); }
+    to { transform: perspective(600px) rotateY(-75deg); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes fog-drift { }
+  @keyframes candle-flicker { }
+  @keyframes timer-pulse { }
+  @keyframes ghost-float { }
+  @keyframes door-open { }
+}

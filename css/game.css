@@ -1,0 +1,687 @@
+/* css/game.css — layout, HUD, inventory, panels, modals */
+
+/* ---------------------------------------------------------------------------
+   Custom properties (colour palette + typography)
+   --------------------------------------------------------------------------- */
+:root {
+  --clr-void:       #060608;
+  --clr-stone:      #1a1820;
+  --clr-shadow:     #2a2535;
+  --clr-wood:       #3a2a18;
+  --clr-candle:     #c8820a;
+  --clr-parchment:  #e8d9b0;
+  --clr-ink:        #1a1510;
+  --clr-bone:       #d4c89a;
+  --clr-blood:      #8b1a1a;
+  --clr-moss:       #2a4a2a;
+  --clr-amber:      #c87820;
+  --clr-silver:     #9090a8;
+  --clr-focus:      #e0c060;
+  --clr-success-bg: #1a2e1a;
+  --clr-fail-bg:    #2e1a1a;
+  --clr-hint-bg:    #1a1a2e;
+
+  --font-display: ui-serif, "Georgia", "Times New Roman", serif;
+  --font-body:    ui-serif, "Georgia", serif;
+  --font-mono:    ui-monospace, "Courier New", monospace;
+
+  --radius: 4px;
+  --gap: 0.75rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Reset
+   --------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background: var(--clr-void);
+  color: var(--clr-bone);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow: hidden;
+}
+
+/* ---------------------------------------------------------------------------
+   Game container — full viewport grid
+   --------------------------------------------------------------------------- */
+.game-container {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100dvh;
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+/* ---------------------------------------------------------------------------
+   HUD (top bar)
+   --------------------------------------------------------------------------- */
+.hud {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  padding: 0.4rem 1rem;
+  background: var(--clr-shadow);
+  border-bottom: 1px solid var(--clr-silver);
+  flex-wrap: wrap;
+}
+
+.room-name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  color: var(--clr-bone);
+  flex: 1 1 auto;
+  min-width: 8ch;
+}
+
+.timer-display {
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: var(--clr-bone);
+  min-width: 5ch;
+  text-align: center;
+}
+
+.timer--warning { color: var(--clr-amber); }
+.timer--critical { color: var(--clr-blood); }
+
+.best-time {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--clr-silver);
+}
+
+.move-count {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--clr-silver);
+}
+
+/* HUD buttons */
+.btn-hint,
+.btn-mute {
+  background: transparent;
+  border: 1px solid var(--clr-silver);
+  color: var(--clr-bone);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+
+.btn-hint:hover,
+.btn-mute:hover {
+  background: var(--clr-shadow);
+}
+
+.btn-hint:disabled,
+.btn-mute:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------------------------
+   Play area — scene + text panel side by side
+   --------------------------------------------------------------------------- */
+.play-area {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  overflow: hidden;
+  min-height: 0;
+}
+
+@media (max-width: 700px) {
+  .play-area {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+  .best-time { display: none; }
+}
+
+/* ---------------------------------------------------------------------------
+   Scene
+   --------------------------------------------------------------------------- */
+.scene {
+  position: relative;
+  overflow: hidden;
+  background: var(--clr-stone);
+  display: flex;
+  align-items: stretch;
+  min-height: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Text panel
+   --------------------------------------------------------------------------- */
+.text-panel {
+  background: var(--clr-parchment);
+  color: var(--clr-ink);
+  padding: 1rem;
+  overflow-y: auto;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  border-left: 2px solid var(--clr-wood);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.room-desc {
+  font-style: italic;
+}
+
+/* Messages */
+.message {
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius);
+  border-left: 3px solid;
+  font-size: 0.95rem;
+}
+
+.message--success {
+  background: var(--clr-success-bg);
+  border-color: #4a8a4a;
+  color: #a8d4a8;
+}
+
+.message--fail {
+  background: var(--clr-fail-bg);
+  border-color: var(--clr-blood);
+  color: #d4a0a0;
+}
+
+.message--info {
+  background: rgba(0,0,0,0.08);
+  border-color: var(--clr-silver);
+  color: var(--clr-ink);
+}
+
+.message--hint {
+  background: var(--clr-hint-bg);
+  border-color: #6060a0;
+  color: #b0b0d8;
+  font-style: italic;
+}
+
+/* ---------------------------------------------------------------------------
+   Inventory bar (footer)
+   --------------------------------------------------------------------------- */
+.inventory-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  background: var(--clr-shadow);
+  border-top: 1px solid var(--clr-silver);
+  min-height: 3.5rem;
+  overflow-x: auto;
+}
+
+.inventory-empty {
+  font-style: italic;
+  color: var(--clr-silver);
+  font-size: 0.85rem;
+}
+
+.inventory-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.3rem 0.5rem;
+  background: var(--clr-shadow);
+  border: 1px solid var(--clr-silver);
+  border-radius: var(--radius);
+  color: var(--clr-bone);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-family: var(--font-body);
+  min-width: 60px;
+  transition: border-color 0.1s;
+}
+
+.inventory-item:hover {
+  border-color: var(--clr-candle);
+}
+
+.inventory-item--selected {
+  border-color: var(--clr-candle);
+  box-shadow: 0 0 6px var(--clr-candle);
+}
+
+.item-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  position: relative;
+}
+
+/* Brass key CSS art */
+.item-brass-key .item-icon::before {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 7px;
+  background: #a07828;
+  border-radius: 3px 2px 2px 3px;
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  transform: translateY(-50%);
+}
+
+.item-brass-key .item-icon::after {
+  content: "";
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2px solid #a07828;
+  position: absolute;
+  top: 50%;
+  left: 1px;
+  transform: translateY(-50%);
+}
+
+/* Riddle scroll CSS art */
+.item-riddle-scroll .item-icon::before {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 16px;
+  background: #c8a060;
+  border-radius: 3px;
+  position: absolute;
+  top: 50%;
+  left: 3px;
+  transform: translateY(-50%);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.15),
+              inset 0 -2px 0 rgba(0,0,0,0.2);
+}
+
+.item-name {
+  font-size: 0.7rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------
+   Hotspot buttons (positioned absolutely inside .scene)
+   --------------------------------------------------------------------------- */
+.hotspot {
+  position: absolute;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  color: transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 2px;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.hotspot:hover,
+.hotspot:focus-visible {
+  background: rgba(200,130,10,0.1);
+  border-color: var(--clr-candle);
+}
+
+.hotspot-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--clr-bone);
+  opacity: 0;
+  background: rgba(0,0,0,0.75);
+  padding: 1px 4px;
+  border-radius: 2px;
+  pointer-events: none;
+  white-space: nowrap;
+  transition: opacity 0.15s;
+}
+
+.hotspot:hover .hotspot-label,
+.hotspot:focus-visible .hotspot-label {
+  opacity: 1;
+}
+
+.hotspot--solved {
+  opacity: 0.6;
+}
+
+/* ---------------------------------------------------------------------------
+   Puzzle panel
+   --------------------------------------------------------------------------- */
+.puzzle-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.puzzle-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: 0.03em;
+  color: var(--clr-ink);
+  border-bottom: 1px solid var(--clr-wood);
+  padding-bottom: 0.3rem;
+}
+
+.puzzle-prompt {
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--clr-ink);
+}
+
+.puzzle-input {
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--clr-wood);
+  border-radius: var(--radius);
+  background: rgba(255,255,255,0.7);
+  color: var(--clr-ink);
+  width: 100%;
+}
+
+.puzzle-input--code {
+  letter-spacing: 0.5em;
+  text-align: center;
+}
+
+.puzzle-feedback {
+  font-size: 0.9rem;
+  min-height: 1.2em;
+  color: var(--clr-blood);
+}
+
+/* Book sequence puzzle */
+.book-sequence {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.book-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--clr-wood);
+  border: 1px solid #5a4030;
+  border-radius: 2px;
+  color: var(--clr-parchment);
+  cursor: pointer;
+  padding: 0.3rem 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  text-align: left;
+  transition: background 0.1s;
+}
+
+.book-btn:hover {
+  background: #4a3020;
+}
+
+.book-btn--selected {
+  background: var(--clr-moss);
+  border-color: #4a8a4a;
+}
+
+.book-letter {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--clr-candle);
+  min-width: 1.2em;
+}
+
+.book-title {
+  font-style: italic;
+}
+
+.book-progress {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--clr-ink);
+  opacity: 0.7;
+}
+
+/* Candle sequence */
+.puzzle-candle-note {
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--clr-ink);
+}
+
+.candle-sequence-btns {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.candle-btn {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  border: 2px solid var(--clr-silver);
+  background: var(--clr-shadow);
+  color: var(--clr-bone);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.1s, border-color 0.1s;
+}
+
+.candle-btn--lit {
+  background: var(--clr-candle);
+  border-color: #e8a020;
+  color: var(--clr-void);
+}
+
+/* ---------------------------------------------------------------------------
+   Button styles
+   --------------------------------------------------------------------------- */
+.btn-primary {
+  background: var(--clr-blood);
+  border: 1px solid #c03030;
+  color: var(--clr-parchment);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-primary:hover {
+  background: #a02020;
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--clr-silver);
+  color: var(--clr-ink);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background: rgba(0,0,0,0.08);
+}
+
+.btn-submit {
+  align-self: flex-start;
+}
+
+.btn-cancel {
+  align-self: flex-start;
+}
+
+/* ---------------------------------------------------------------------------
+   Modal overlay
+   --------------------------------------------------------------------------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(6,6,8,0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 1rem;
+}
+
+.modal-dialog {
+  background: var(--clr-parchment);
+  color: var(--clr-ink);
+  border-radius: 6px;
+  border: 2px solid var(--clr-wood);
+  max-width: 480px;
+  width: 100%;
+  padding: 1.5rem;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--clr-wood);
+  padding-bottom: 0.5rem;
+}
+
+.modal-body {
+  margin-bottom: 1.2rem;
+  line-height: 1.65;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: flex-end;
+}
+
+/* ---------------------------------------------------------------------------
+   Win / Lose modal content
+   --------------------------------------------------------------------------- */
+.win-flavour,
+.lose-flavour {
+  font-style: italic;
+  margin-bottom: 1rem;
+}
+
+.result-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.result-table th,
+.result-table td {
+  padding: 0.3rem 0.5rem;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  text-align: left;
+}
+
+.result-table th {
+  color: var(--clr-shadow);
+  font-weight: normal;
+}
+
+/* Win ghost CSS art */
+.win-ghost {
+  width: 60px;
+  height: 70px;
+  background: rgba(220, 220, 240, 0.85);
+  border-radius: 50% 50% 0 0;
+  position: relative;
+  margin: 0 auto 1rem;
+}
+
+.win-ghost::before {
+  content: "👻";
+  font-size: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+/* Inspect modal */
+.inspect-desc {
+  font-style: italic;
+  line-height: 1.65;
+}
+
+/* ---------------------------------------------------------------------------
+   Title screen
+   --------------------------------------------------------------------------- */
+.title-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.8rem;
+  height: 100%;
+  justify-content: center;
+}
+
+.title-heading {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  letter-spacing: 0.06em;
+  color: var(--clr-ink);
+  line-height: 1.2;
+}
+
+.title-sub {
+  font-style: italic;
+  color: var(--clr-shadow);
+  font-size: 0.95rem;
+}
+
+.title-hint-note {
+  font-size: 0.8rem;
+  color: var(--clr-silver);
+  font-family: var(--font-mono);
+}
+
+.title-best {
+  font-size: 0.8rem;
+  color: var(--clr-shadow);
+  font-family: var(--font-mono);
+  margin-top: 0.5rem;
+}
+
+.btn-start {
+  margin-top: 0.5rem;
+  font-size: 1.1rem;
+  padding: 0.6rem 1.5rem;
+}
+
+/* Scene art children */
+.scene-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
