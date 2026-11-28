@@ -412,6 +412,10 @@ Relevant to: `study_safe_combination`
 
 The `.scene` maintains a 4:3 aspect ratio via `aspect-ratio: 4/3` and `max-width: 800px`.
 
+### Single-dispatch invariant
+
+Scene and inventory clicks are dispatched **exactly once**, via the delegated listeners in `js/ui/input.js` (the `.scene` listener and the `.inventory-bar` listener). `js/ui/renderer.js` builds hotspot `<button>` elements and inventory `<button>` elements but attaches **no** action listeners to them. Because hotspot buttons are `<button>` elements, keyboard activation (Space/Enter) fires a `click` event that naturally bubbles to the delegated scene listener, so keyboard access is unaffected. Never add `stopPropagation` to hotspot or inventory buttons.
+
 ### Puzzle panel
 
 When a puzzle is active, the `.text-panel` renders:
