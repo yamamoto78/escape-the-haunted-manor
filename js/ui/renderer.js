@@ -38,7 +38,7 @@ export function init(dispatch) {
 
 let _lastPhase = null;
 let _timerAriaThrottle = 0;    // ms timestamp of last aria announcement
-const ARIA_THROTTLE_MS = 30_000;
+const ARIA_THROTTLE_MS = 5_000;
 
 /**
  * Full render pass. Called after every state change.
@@ -459,14 +459,13 @@ function renderPuzzlePanel(state) {
       btn.addEventListener("click", () => {
         const letter = btn.dataset.letter;
         const buffer = state.puzzleBuffer ?? [];
-        if (buffer.includes(letter)) return; // already selected
-        const newBuffer = [...buffer, letter];
-        _dispatch({ type: "SUBMIT_PUZZLE", puzzleId: puzzle.id, answer: newBuffer.join(",") });
+        if (buffer.includes(letter)) return; // already selected — ignore double-clicks
+        _dispatch({ type: "SELECT_BOOK", letter });
       });
     });
     const resetBtn = document.getElementById("btn-book-reset");
     if (resetBtn) {
-      resetBtn.addEventListener("click", () => _dispatch({ type: "CLOSE_PANEL" }));
+      resetBtn.addEventListener("click", () => _dispatch({ type: "RESET_BOOK" }));
     }
     // Override submit to use buffer
     if (submitBtn) {
