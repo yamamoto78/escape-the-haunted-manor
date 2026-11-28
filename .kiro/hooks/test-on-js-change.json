@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Test on JS File Change",
+      "trigger": "PostFileSave",
+      "description": "Runs node --test on the test suite whenever a JS file under js/ or tests/ is saved",
+      "matcher": "^(js|tests)/.*\\.js$",
+      "action": {
+        "type": "command",
+        "command": "cd \"$KIRO_WORKSPACE_ROOT\" && node --test tests/state.test.js tests/puzzles.test.js tests/hints.test.js tests/timer.test.js tests/props/reachability.test.js tests/props/invariants.test.js 2>&1",
+        "timeout": 30
+      }
+    }
+  ]
+}
