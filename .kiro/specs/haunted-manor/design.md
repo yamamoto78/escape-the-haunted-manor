@@ -112,6 +112,8 @@ function score(state, finishedAt) {
 | `PICK_UP_ITEM` | `{ itemId }` | Push to `inventory`; +1 move |
 | `USE_ITEM` | `{ itemId, hotspotId }` | If valid: consume item, trigger effect; +1 move |
 | `SUBMIT_PUZZLE` | `{ puzzleId, answer }` | If correct: add to `solvedPuzzles`; else +1 move |
+| `SELECT_BOOK` | `{ letter }` | Bookcase puzzle only (phase PLAYING, `activePuzzleId === "library_bookcase_order"`, not yet solved): append `letter` to `puzzleBuffer`. Wrong prefix → `lastMessage` "The bookcase shudders but does not move." (type fail), buffer cleared, +1 move. Correct-so-far or complete prefix → buffer updated, `lastMessage` cleared, no move added. A complete sequence does not solve the puzzle — an explicit `SUBMIT_PUZZLE` is still required to confirm. Renderer guard: a book button whose letter is already in `puzzleBuffer` is ignored (no dispatch). |
+| `RESET_BOOK` | — | Bookcase puzzle only (phase PLAYING, `activePuzzleId === "library_bookcase_order"`): clears `puzzleBuffer` and `lastMessage`. Does not close the puzzle panel and adds no move. |
 | `REQUEST_HINT` | — | Increment `hintsUsed`; push hint ID to `displayedHints` |
 | `TIMER_EXPIRED` | — | PLAYING → LOSE |
 | `WIN_GAME` | `{ finishedAt }` | PLAYING → WIN; compute and store final score |
