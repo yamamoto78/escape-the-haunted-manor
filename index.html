@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escape the Haunted Manor</title>
+  <meta name="description" content="A browser-based Halloween escape room. Solve 6 puzzles and escape before midnight.">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/rooms.css">
+  <link rel="stylesheet" href="css/a11y.css">
+</head>
+<body>
+  <a href="#game" class="skip-link">Skip to game</a>
+
+  <div id="game" class="game-container">
+
+    <header class="hud" role="banner">
+      <span class="room-name" aria-label="Current room">The Manor</span>
+      <span class="timer timer-display"
+            aria-live="polite"
+            aria-label="Time remaining: 15:00"
+            role="timer">15:00</span>
+      <span class="best-time" aria-label="Best score">Best: —</span>
+      <button class="btn-hint" type="button" aria-label="Use a hint. 3 remaining.">
+        💡 Hint (3)
+      </button>
+      <button class="btn-mute" type="button" aria-label="Mute sound">
+        🔊 Sound On
+      </button>
+      <span class="move-count" aria-label="Move count">Moves: 0</span>
+    </header>
+
+    <main class="play-area" id="play-area">
+      <div class="scene scene-title"
+           role="region"
+           aria-label="Game scene"
+           aria-live="polite">
+        <!-- Scene art and hotspot buttons injected by renderer.js -->
+      </div>
+
+      <div class="text-panel"
+           role="region"
+           aria-label="Room description and actions"
+           aria-live="polite">
+        <!-- Description / puzzle panels injected by renderer.js -->
+        <p class="room-desc">Loading&hellip;</p>
+      </div>
+    </main>
+
+    <footer class="inventory-bar"
+            role="region"
+            aria-label="Inventory">
+      <!-- Inventory items injected by renderer.js -->
+      <span class="inventory-empty">— empty —</span>
+    </footer>
+
+  </div><!-- /.game-container -->
+
+  <!-- Modals injected here by modals.js -->
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

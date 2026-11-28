@@ -1,0 +1,47 @@
+# Node modules
+node_modules/
+npm-debug.log
+yarn-error.log
+package-lock.json
+yarn.lock
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.vim/
+.emacs.d/
+*.sublime-project
+*.sublime-workspace
+
+# IDE
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+
+# Local environment
+.env
+.env.local
+.env.*.local
+
+# Misc
+dist/
+build/
+.cache/
+.tmp/
+
+# DO NOT IGNORE — Required for submission
+# .kiro/  (all Kiro configuration, steering, specs, hooks, agents MUST be committed)
