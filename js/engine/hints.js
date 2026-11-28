@@ -48,10 +48,10 @@ const STUDY_PUZZLES = [
  * or null if all 3 have been used or the budget is exhausted.
  *
  * Priority order:
- * 1. hint_foyer_clues   — if any Foyer puzzle unsolved and hint not displayed
- * 2. hint_library_scroll — if any Library puzzle unsolved and hint not displayed
- * 3. hint_study_safe    — if any Study puzzle unsolved and hint not displayed
- * Falls through to the next undisplayed hint if the most-relevant is already shown.
+ * 1. The hint for the player's CURRENT room (if it has unsolved puzzles
+ *    and its hint has not been displayed yet)
+ * 2. Other rooms' hints, in foyer → library → study progression order
+ * Falls through to the next undisplayed hint if the preferred one is shown.
  */
 export function nextHintFor(state) {
   if (state.hintsUsed >= 3) return null;
@@ -59,25 +59,28 @@ export function nextHintFor(state) {
   const solved = new Set(state.solvedPuzzles);
   const displayed = new Set(state.displayedHints);
 
-  const foyerUnsolved = FOYER_PUZZLES.some((id) => !solved.has(id));
-  const libraryUnsolved = LIBRARY_PUZZLES.some((id) => !solved.has(id));
-  // study unsolved means any study puzzle not in solved set
-  const studyUnsolved = STUDY_PUZZLES.some((id) => !solved.has(id));
+  const ROOM_PUZZLES = {
+    foyer: FOYER_PUZZLES,
+    library: LIBRARY_PUZZLES,
+    study: STUDY_PUZZLES,
+  };
 
-  // If all puzzles are solved, no more hints to give
-  if (!foyerUnsolved && !libraryUnsolved && !studyUnsolved) {
-    return null;
-  }
+  // Any unsolved puzzle anywhere?
+  const anyUnsolved = Object.values(ROOM_PUZZLES).some((list) =>
+    list.some((id) => !solved.has(id))
+  );
+  if (!anyUnsolved) return null;
 
-  // Build a priority-ordered list of hints to try
-  const candidates = [];
-  if (foyerUnsolved) candidates.push(HINTS[0]);
-  if (libraryUnsolved) candidates.push(HINTS[1]);
-  if (studyUnsolved) candidates.push(HINTS[2]);
+  // Room priority: current room first, then remaining rooms in order
+  const progression = ["foyer", "library", "study"];
+  const current = ROOM_PUZZLES[state.currentRoom] ? state.currentRoom : "foyer";
+  const roomOrder = [current, ...progression.filter((r) => r !== current)];
 
-  // Fall back to any undisplayed hint if the preferred ones are already shown
-  for (const hint of candidates) {
-    if (!displayed.has(hint.id)) return hint;
+  for (const roomId of roomOrder) {
+    const unsolved = ROOM_PUZZLES[roomId].some((id) => !solved.has(id));
+    if (!unsolved) continue;
+    const hint = HINTS.find((h) => h.roomId === roomId);
+    if (hint && !displayed.has(hint.id)) return hint;
   }
 
   // All relevant hints displayed — no more to give
